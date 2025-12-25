@@ -1,0 +1,72 @@
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../../../../config/api_config.dart';
+import '../models/login_request.dart';
+import '../models/login_response.dart';
+import '../models/register_request.dart';
+import '../models/register_response.dart';
+
+//login
+class AuthApiService {
+  static const String _login = ApiConfig.loginEndpoint;
+
+  Future<LoginResponse> login(LoginRequest req) async {
+    final uri = Uri.parse('$_login').replace(
+      queryParameters: {
+        'Email': req.email,
+        'Password': req.password,
+      },
+    );
+
+    final res = await http.get(uri);
+
+    if (res.statusCode == 200) {
+      final map = jsonDecode(res.body) as Map<String, dynamic>;
+      return LoginResponse.fromJson(map);
+    } else {
+      final body = res.body.isNotEmpty ? res.body : 'Login failed';
+      throw Exception(body);
+    }
+  }
+
+  // ⬇️ جديد: التسجيل
+  Future<RegisterResponse> register(RegisterRequest req) async {
+    final uri = Uri.parse(ApiConfig.registerEndpoint);
+
+    final headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+
+    final res = await http.post(
+      uri,
+      headers: headers,
+      body: jsonEncode(req.toJson()),
+    );
+
+    if (res.statusCode == 200 || res.statusCode == 201) {
+      final data = jsonDecode(res.body);
+      return RegisterResponse.fromJson(data);
+    } else {
+      final msg = res.body.isNotEmpty ? res.body : 'Register failed';
+      throw Exception('❌ $msg');
+    }
+  }
+  Future<void> forgotPassword(String email) async {
+    final uri = Uri.parse(ApiConfig.forgotPasswordEndpoint); // ضعي رابط الـ API هنا
+
+    final headers = {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json',
+    };
+
+    final body = jsonEncode({'email': email});
+
+    final res = await http.post(uri, headers: headers, body: body);
+
+    if (res.statusCode != 200) {
+      final msg = res.body.isNotEmpty ? res.body : 'Failed to send reset link';
+      throw Exception(msg);
+    }
+  }
+}

@@ -1,0 +1,41 @@
+import 'package:flutter/material.dart';
+
+class AppTextForm extends StatelessWidget {
+  final TextEditingController controller;
+  final String label;
+  final Icon? icon;
+  final String? Function(String?)? validator;
+  final bool obscure;
+  final TextInputType? keyboardType;
+
+  const AppTextForm({
+    super.key,
+    required this.controller,
+    required this.label,
+    this.icon,
+    this.validator,
+    this.obscure = false,
+    this.keyboardType,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextFormField(
+      keyboardType: keyboardType,
+      controller: controller,
+      obscureText: obscure,
+      validator: validator ??
+              (value) {
+            if (value == null || value.trim().isEmpty) {
+              return 'هذا الحقل مطلوب'; // رسالة افتراضية
+            }
+            return null;
+          },
+      decoration: InputDecoration(
+        border: const OutlineInputBorder(),
+        labelText: label,
+        prefixIcon: icon,
+      ),
+    );
+  }
+}
