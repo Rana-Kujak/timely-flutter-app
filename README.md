@@ -1,16 +1,43 @@
-# timely
 
-A new Flutter project.
+README تطبيق Timely Flutter
+Timely Flutter App
+Timely is a Flutter mobile application for managing medical appointments. It is the mobile client for the Timely backend, which is built with ASP.NET Core and SQL Server.
 
-## Getting Started
+Features
+User authentication
+Browse medical departments and services
+View and manage appointments
+Payment-related screens
+Reusable widgets and a navigation drawer
+Technologies
+Flutter
+Dart
+REST API
+Project Structure
+lib/
+├── appointment/
+├── config/
+├── department/
+├── features/
+│   └── auth/
+├── payment/
+├── services/
+├── widgets/
+└── main.dart
+Backend
+The backend repository is available here:
 
-This project is a starting point for a Flutter application.
+https://github.com/Rana-Kujak/timely-backend
 
-A few resources to get you started if this is your first Flutter project:
+How to Run
+Install Flutter and run flutter doctor
+Clone this repository
+Run flutter pub get
+Configure the API base URL in lib/config/api_config.dart for your emulator or physical device
+Start the Timely backend.
+Run flutter run
+Screenshots
+Screenshots will be added here
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Project Status
+This project is under development as part of my full-stack development portfolio.
